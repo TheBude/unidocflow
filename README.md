@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UniDocFlow
 
-## Getting Started
+Universitet elektron hujjat aylanishi tizimining prototipi (SamDU namunasida).
 
-First, run the development server:
+> Bu demo loyiha: ma'lumotlar bazasi yo'q, barcha ma'lumotlar namunaviy (`src/lib/mockData.ts`).
+
+## Imkoniyatlar
+
+- Rollar bo'yicha ko'rinishlar: talaba, o'qituvchi, dekan, kadrlar bo'limi, rektor
+- Ariza topshirish va bosqichma-bosqich kelishish
+- Hujjatni raqami bo'yicha tekshirish sahifasi (`/verify/[docId]`)
+- Yorug' va qorong'i mavzu, mobil ko'rinish rejimi
+
+## API
+
+| Metod | Manzil | Vazifasi |
+| --- | --- | --- |
+| GET | `/api/documents` | Hujjatlar ro'yxati |
+| POST | `/api/documents` | Arizani tekshirib qabul qilish (saqlanmaydi) |
+| GET | `/api/verify/[docId]` | Hujjat haqiqiyligini tekshirish |
+| GET | `/api/analytics` | Namunaviy statistika |
+
+`src/proxy.ts` shubhali so'rovlarni bloklaydi va API uchun daqiqasiga 60 ta so'rov cheklovini qo'yadi.
+
+## Texnologiyalar
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4.
+
+## Ishga tushirish
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+So'ng [http://localhost:3000](http://localhost:3000) manzilini oching.
